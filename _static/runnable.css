@@ -1,0 +1,147 @@
+/* Панель и вывод запускаемых блоков кода (см. runnable.js) */
+div[data-runnable] pre { outline: none; cursor: text; }
+div[data-runnable] pre:focus { box-shadow: 0 0 0 2px var(--pst-color-primary, #3b6fd8); }
+div[data-runnable] { margin-bottom: 0 !important; }
+
+.runnable-bar {
+  display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+  margin: .35rem 0 .75rem;
+}
+.runnable-bar button {
+  font: inherit; font-size: .85rem; padding: .2rem .7rem; border-radius: .4rem; cursor: pointer;
+  border: 1px solid var(--pst-color-border, #ccc);
+  background: var(--pst-color-surface, #f5f5f5); color: var(--pst-color-text-base, #222);
+}
+.runnable-bar .runnable-run { background: #2e9e5b; border-color: #2e9e5b; color: #fff; }
+.runnable-bar .runnable-stop { background: #d9433a; border-color: #d9433a; color: #fff; }
+.runnable-bar button[hidden] { display: none; }
+.runnable-bar button:disabled { opacity: .6; cursor: progress; }
+.runnable-lang { font-size: .8rem; color: var(--pst-color-text-muted, #777); margin-left: auto; }
+
+.runnable-out {
+  margin: -.25rem 0 1.25rem; padding: .6rem .75rem; border-radius: .4rem;
+  border-left: 3px solid #2e9e5b; background: var(--pst-color-surface, #f7f7f7);
+  overflow-x: auto; font-size: .9rem;
+}
+.runnable-out pre { margin: 0 0 .4rem; padding: 0; background: none; border: 0; white-space: pre-wrap; }
+.runnable-error { color: #d9433a; }
+.runnable-muted { color: var(--pst-color-text-muted, #777); font-size: .85rem; }
+.runnable-null { color: var(--pst-color-text-muted, #999); font-style: italic; }
+.runnable-fig { max-width: 100%; height: auto; display: block; margin: .3rem 0; }
+.runnable-table { overflow-x: auto; max-height: 28rem; margin-bottom: .3rem; }
+.runnable-table table, .runnable-html table { border-collapse: collapse; font-size: .85rem; }
+.runnable-table th, .runnable-table td, .runnable-html th, .runnable-html td {
+  border: 1px solid var(--pst-color-border, #ddd); padding: .2rem .5rem; white-space: nowrap;
+}
+.runnable-table th { position: sticky; top: 0; background: var(--pst-color-surface, #eee); }
+
+/* Упражнения: кнопка «Проверить» и вердикт */
+.runnable-bar .runnable-check { background: #3b6fd8; border-color: #3b6fd8; color: #fff; }
+.exercise-verdict { font-weight: 600; margin-bottom: .5rem; }
+.exercise-verdict code { font-weight: 400; }
+.exercise-ok { color: #2e9e5b; }
+.exercise-bad { color: #d9433a; }
+
+/* Сохранение правок */
+.runnable-saved { font-size: .8rem; color: #2e9e5b; }
+
+/* Пайплайн мини-проекта */
+.sql-pipeline { margin: .75rem 0 1.25rem; }
+.pipe-row { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.pipe-node {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: .5rem;
+  border: 1.5px dashed var(--pst-color-border, #bbb); color: var(--pst-color-text-base, #222) !important;
+  text-decoration: none !important; font-size: .9rem; background: var(--pst-color-surface, #f7f7f7);
+}
+.pipe-node:hover { border-color: #3b6fd8; }
+.pipe-mark {
+  display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--pst-color-border, #ccc); color: #fff; font-size: .8rem; font-weight: 700;
+}
+.pipe-done { border-style: solid; border-color: #2e9e5b; background: rgba(46, 158, 91, .1); }
+.pipe-done .pipe-mark { background: #2e9e5b; }
+.pipe-final { font-weight: 700; }
+.pipe-final.pipe-done { background: rgba(46, 158, 91, .2); }
+.pipe-arrow { color: var(--pst-color-text-muted, #888); }
+.pipe-progress { margin-top: .4rem; font-size: .85rem; color: var(--pst-color-text-muted, #777); }
+.runnable-bar .runnable-assemble { background: #7a5cd6; border-color: #7a5cd6; color: #fff; }
+.pipe-reset {
+  margin-left: .6rem; font: inherit; font-size: .8rem; padding: .1rem .55rem; border-radius: .4rem; cursor: pointer;
+  border: 1px solid var(--pst-color-border, #ccc); background: var(--pst-color-surface, #f5f5f5); color: var(--pst-color-text-base, #222);
+}
+.pipe-reset[data-armed] { border-color: #d9433a; color: #d9433a; }
+
+/* Черновик (sql-scratch): свободное поле для проб, можно закрепить внизу экрана */
+.sql-scratch {
+  margin: 1rem 0 1.5rem; padding: .6rem .75rem .1rem; border-radius: .5rem;
+  border: 1.5px dashed #e0a030; background: var(--pst-color-background, #fff);
+}
+.scratch-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.scratch-title { font-weight: 700; }
+.scratch-note { font-size: .8rem; color: var(--pst-color-text-muted, #777); }
+.sql-scratch pre { min-height: 8rem; max-height: 22rem; overflow: auto; margin: 0; outline: none; cursor: text; }
+.sql-scratch pre:focus { box-shadow: 0 0 0 2px #e0a030; }
+.sql-scratch .runnable-out { margin-bottom: .6rem; border-left-color: #e0a030; }
+.sql-scratch .runnable-table { max-height: 16rem; }
+.sql-scratch.scratch-pinned {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 1050;
+  width: min(60rem, 100vw - 1rem); max-height: 70vh; overflow: hidden; margin: 0;
+  display: flex; flex-direction: column;
+  border-style: solid; border-bottom: 0; border-radius: .6rem .6rem 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, .25);
+}
+/* В закреплённом виде поле кода занимает свободное место, результат прокручивается сам */
+.sql-scratch.scratch-pinned > .highlight-sql { flex: 1 1 auto; min-height: 4rem; display: flex; margin: 0; }
+.sql-scratch.scratch-pinned > .highlight-sql > .highlight { flex: 1; display: flex; min-height: 0; margin: 0; }
+.sql-scratch.scratch-pinned pre { flex: 1; min-height: 4rem; max-height: 14rem; }
+.sql-scratch.scratch-pinned .runnable-bar { flex: none; }
+.sql-scratch.scratch-pinned .runnable-out { flex: 0 1 auto; min-height: 0; overflow: auto; }
+.sql-scratch.scratch-sized { max-height: none; }
+.sql-scratch.scratch-sized pre { max-height: none; }
+.scratch-resize { display: none; }
+.sql-scratch.scratch-pinned .scratch-resize {
+  display: block; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
+  cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, #e0a030 50%, #e0a030 60%, transparent 60%,
+                              transparent 70%, #e0a030 70%, #e0a030 80%, transparent 80%);
+}
+.sql-scratch.scratch-pinned .scratch-head { cursor: move; touch-action: none; user-select: none; }
+.sql-scratch.scratch-pinned .scratch-head::after { content: "⠿ перетащите"; margin-left: auto; font-size: .8rem; color: var(--pst-color-text-muted, #777); }
+.sql-scratch.scratch-moved {
+  bottom: auto; transform: none; max-height: calc(100vh - 1rem);
+  border-bottom: 1.5px solid #e0a030; border-radius: .6rem; box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+}
+.scratch-clear[data-armed] { border-color: #d9433a !important; color: #d9433a !important; }
+
+/* Подсветка SQL при редактировании (CSS Custom Highlight API, см. runnable.js). Цвета близки к Pygments на странице,
+   но в тёмной теме ключевые слова ярче (у Pygments они почти белые), а комментарии серые, а не жёлтые как числа */
+::highlight(sql-k) { color: #6730C5; }
+::highlight(sql-t) { color: #7F4707; }
+::highlight(sql-f) { color: #005B82; }
+::highlight(sql-m) { color: #7F4707; }
+::highlight(sql-s) { color: #00622F; }
+::highlight(sql-o) { color: #00622F; }
+::highlight(sql-c) { color: #6E7781; }
+html[data-theme="dark"] ::highlight(sql-k) { color: #C792EA; }
+html[data-theme="dark"] ::highlight(sql-t) { color: #FFCB6B; }
+html[data-theme="dark"] ::highlight(sql-f) { color: #00E0E0; }
+html[data-theme="dark"] ::highlight(sql-m) { color: #FFD900; }
+html[data-theme="dark"] ::highlight(sql-s) { color: #ABE338; }
+html[data-theme="dark"] ::highlight(sql-o) { color: #ABE338; }
+html[data-theme="dark"] ::highlight(sql-c) { color: #8B949E; }
+
+/* Скрытие боковых панелей кнопками (см. sidebars.js): правило темы для левой панели перебивается, у правой его нет */
+@media (min-width: 992px) {
+  #pst-primary-sidebar.pst-sidebar-hidden { display: none !important; }
+}
+@media (min-width: 1200px) {
+  .bd-sidebar-secondary.pst-sidebar-hidden { display: none !important; }
+}
+
+/* Название спринта в результатах поиска (search-labels.js) */
+.search-sprint { color: var(--pst-color-text-muted, #777); font-weight: 400; }
+
+/* «Структура глав» (автогенерация): компактные отступы, чтобы таблица разделов влезала в статью */
+.structure-table table { width: auto; }
+.structure-table th, .structure-table td { padding: .3rem .38rem; white-space: nowrap; font-size: .9em; }
+.structure-table td:first-child { white-space: normal; min-width: 9rem; }
+.structure-table thead th { vertical-align: bottom; }
